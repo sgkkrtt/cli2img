@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { parseAnsi } from '../src/ansi.js';
+import { parseAnsi, READABLE_ANSI_BLUE, remapAnsiColor } from '../src/ansi.js';
 
 describe('parseAnsi', () => {
   it('returns an empty array for empty input', () => {
@@ -52,6 +52,22 @@ describe('parseAnsi', () => {
     assert.equal(space2.text, ' ');
     assert.equal(orangeSeg.text, 'ORANGE');
     assert.equal(orangeSeg.color, '#ff8000');
+  });
+
+  it('remaps dark ANSI blue foreground colors to a readable blue for dark themes', () => {
+    for (const darkBlue of ['#000080', '#0000aa', '#0000bb', '#0000ee', '#0000ff', '#0000BB']) {
+      assert.equal(remapAnsiColor(darkBlue), READABLE_ANSI_BLUE);
+    }
+    assert.equal(remapAnsiColor('#00bb00'), '#00bb00');
+    assert.equal(remapAnsiColor('#5555ff'), '#5555ff');
+
+    // Standard SGR 34 (blue -> #0000bb) and TrueColor pure blue (#0000ff)
+    const lines = parseAnsi('\x1b[34mInfo\x1b[0m \x1b[38;2;0;0;255mSummary\x1b[0m\n');
+    assert.equal(lines.length, 1);
+    assert.equal(lines[0].segments[0].text, 'Info');
+    assert.equal(lines[0].segments[0].color, '#89b4fa');
+    assert.equal(lines[0].segments[2].text, 'Summary');
+    assert.equal(lines[0].segments[2].color, '#89b4fa');
   });
 
   it('preserves special HTML characters and normalizes CRLF line endings', () => {

@@ -15,6 +15,24 @@ export interface ParsedLine {
   plainText: string;
 }
 
+export const READABLE_ANSI_BLUE = '#89b4fa';
+
+const DARK_BLUE_COLORS: ReadonlySet<string> = new Set([
+  '#000080',
+  '#0000aa',
+  '#0000bb',
+  '#0000ee',
+  '#0000ff',
+]);
+
+/**
+ * Remaps overly dark ANSI blue foreground colors to a softer, readable blue
+ * so text remains crisp on dark terminal themes.
+ */
+export function remapAnsiColor(hex: string): string {
+  return DARK_BLUE_COLORS.has(hex.toLowerCase()) ? READABLE_ANSI_BLUE : hex;
+}
+
 function rgbToHex(r: number, g: number, b: number): string {
   const toHex = (value: number): string =>
     Math.max(0, Math.min(255, value)).toString(16).padStart(2, '0');
@@ -38,7 +56,7 @@ function parseStyleAttribute(styleAttr: string): Omit<AnsiSegment, 'text'> {
     /(?:^|;)\s*background-color\s*:\s*rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/i.exec(styleAttr);
 
   const color = fgMatch
-    ? rgbToHex(Number(fgMatch[1]), Number(fgMatch[2]), Number(fgMatch[3]))
+    ? remapAnsiColor(rgbToHex(Number(fgMatch[1]), Number(fgMatch[2]), Number(fgMatch[3])))
     : null;
   const backgroundColor = bgMatch
     ? rgbToHex(Number(bgMatch[1]), Number(bgMatch[2]), Number(bgMatch[3]))

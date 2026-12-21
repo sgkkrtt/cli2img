@@ -48,14 +48,14 @@ npx . "git status" -t tokyonight -o status.png
 Provide either a shell `<command>` or a local `--file <path>`:
 
 ```bash
-# Screenshot a command output as a high-DPI PNG
+# Screenshot a command output as a high-DPI PNG (saved to screenshots/git-log.png)
 termshot "git log -n 5 --oneline" -t tokyonight -o git-log.png
 
-# Screenshot a source or configuration file
-termshot --file package.json -t dracula -o package.png
+# Screenshot lines 1 to 20 of a source or configuration file
+termshot --file package.json --lines 1-20 -t dracula -o package.png
 
-# Export a compact SVG without outer padding or drop shadow
-termshot "node -v" -t catppuccin --no-shadow -o node-version.svg
+# Export a compact SVG to a custom folder without outer padding or drop shadow
+termshot "node -v" -t catppuccin --no-shadow -o ./out/node-version.svg
 
 # Customize the window title and PNG scale factor
 termshot "npm test" --title "Unit Tests" --scale 3 -o tests.png
@@ -66,8 +66,9 @@ termshot "npm test" --title "Unit Tests" --scale 3 -o tests.png
 | Flag | Description | Default |
 | --- | --- | --- |
 | `-t, --theme <name>` | Color theme (`tokyonight`, `dracula`, `catppuccin`, `github-dark`) | `tokyonight` |
-| `-o, --output <path>` | Output file path (`.png` renders PNG, `.svg` or other writes SVG) | `termshot.svg` |
+| `-o, --output <path>` | Output file path (`.png` renders PNG, `.svg` or other writes SVG). Bare filenames without a directory are saved automatically into `screenshots/` | `screenshots/termshot.svg` |
 | `-f, --file <path>` | Read input directly from a local text or code file instead of running a command | — |
+| `-l, --lines <range>` | Limit output to a 1-indexed inclusive line range (e.g. `1-30`) or line count (e.g. `25`) before rendering | All lines |
 | `--title <text>` | Custom window title (defaults to the executed command or file basename) | Command / basename |
 | `--scale <number>` | PNG pixel density scale factor (only applied for `.png` output) | `2` |
 | `--no-shadow` | Disable outer padding, background gradient, and drop shadow | Shadow enabled |

@@ -1,6 +1,6 @@
 {
   "name": "termshot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fast, lightweight CLI to turn terminal outputs and code snippets into crisp PNG and SVG screenshots",
   "license": "MIT",
   "type": "module",

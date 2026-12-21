@@ -4,6 +4,7 @@ import { access, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { Command } from 'commander';
 import { parseAnsi } from './ansi.js';
+import { parseLinesRange, resolveOutputPath, sliceLines, type LineRange } from './options.js';
 import { renderPng } from './png.js';
 import { calculateDimensions, renderSvg } from './renderer.js';
 import { runCommand } from './runner.js';
@@ -16,6 +17,7 @@ interface CliOptions {
   shadow: boolean;
   file?: string;
   scale: string;
+  lines?: string;
 }
 
 function parseScaleOption(rawScale: string): number | null {
@@ -35,7 +37,7 @@ const program = new Command();
 program
   .name('termshot')
   .description('Capture terminal command output or text files and render them as SVG or PNG images')
-  .version('1.0.0')
+  .version('1.0.1')
   .argument('[command]', 'Shell command to execute and capture')
   .option('-f, --file <path>', 'Read input directly from a local text or code file')
   .option(
@@ -43,7 +45,15 @@ program
     `Color theme to use (${THEME_NAMES.join(', ')})`,
     DEFAULT_THEME
   )
-  .option('-o, --output <path>', 'Output file path (.svg or .png)', 'termshot.svg')
+  .option(
+    '-o, --output <path>',
+    'Output file path (.svg or .png; bare filenames save into screenshots/)',
+    'termshot.svg'
+  )
+  .option(
+    '-l, --lines <range>',
+    'Limit output to a 1-indexed inclusive line range (e.g. "1-30") or line count (e.g. "25")'
+  )
   .option('--title <text>', 'Optional window title (defaults to the command or file basename)')
   .option('--scale <number>', 'PNG pixel density scale factor (only used for .png output)', '2')
   .option('--no-shadow', 'Disable outer padding, background gradient, and drop shadow')
@@ -85,6 +95,18 @@ program
       return;
     }
 
+    let lineRange: LineRange | null = null;
+    if (options.lines !== undefined) {
+      lineRange = parseLinesRange(options.lines);
+      if (lineRange === null) {
+        console.error(
+          `Error: Invalid --lines value "${options.lines}". Expected a positive line count (e.g. "25") or an inclusive 1-based range (e.g. "1-30").`
+        );
+        process.exitCode = 1;
+        return;
+      }
+    }
+
     try {
       let rawOutput: string;
       let defaultTitle: string;
@@ -116,7 +138,9 @@ program
         commandExitCode = result.exitCode;
       }
 
-      const parsedLines = parseAnsi(rawOutput);
+      const allLines = parseAnsi(rawOutput);
+      const parsedLines = lineRange ? sliceLines(allLines, lineRange) : allLines;
+
       const renderOptions = {
         theme,
         title: options.title ?? defaultTitle,
@@ -126,22 +150,23 @@ program
       const dimensions = calculateDimensions(parsedLines, renderOptions);
       const svg = renderSvg(parsedLines, renderOptions);
 
-      const outputPath = resolve(options.output);
+      const displayOutputPath = resolveOutputPath(options.output);
+      const outputPath = resolve(displayOutputPath);
       await mkdir(dirname(outputPath), { recursive: true });
 
-      if (isPngOutput(options.output)) {
+      if (isPngOutput(displayOutputPath)) {
         const pngBuffer = renderPng(svg, scale);
         await writeFile(outputPath, pngBuffer);
 
         const pngWidth = pngBuffer.readUInt32BE(16);
         const pngHeight = pngBuffer.readUInt32BE(20);
 
-        console.log(`Saved PNG to ${options.output}`);
+        console.log(`Saved PNG to ${displayOutputPath}`);
         console.log(`Dimensions : ${pngWidth}x${pngHeight}px (scale ${scale}x)`);
       } else {
         await writeFile(outputPath, svg, 'utf8');
 
-        console.log(`Saved SVG to ${options.output}`);
+        console.log(`Saved SVG to ${displayOutputPath}`);
         console.log(`Dimensions : ${dimensions.width}x${dimensions.height}px`);
       }
 
