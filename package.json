@@ -1,17 +1,28 @@
 {
   "name": "termshot",
-  "version": "0.1.0",
-  "description": "CLI tool to capture terminal command output with ANSI colors and render it as SVG",
+  "version": "1.0.0",
+  "description": "Fast, lightweight CLI to turn terminal outputs and code snippets into crisp PNG and SVG screenshots",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "termshot": "./dist/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/cli.ts",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "ansi_up": "^6.0.6",
     "commander": "^15.1.0"
   },

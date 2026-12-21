@@ -17,7 +17,8 @@ export interface SvgDimensions {
   outerPadding: number;
 }
 
-const FONT_FAMILY = 'JetBrains Mono, Fira Code, Consolas, monospace';
+const FONT_FAMILY =
+  'JetBrains Mono, Fira Code, Consolas, DejaVu Sans Mono, Liberation Mono, monospace';
 const DEFAULT_FONT_SIZE = 14;
 const DEFAULT_LINE_HEIGHT = 22;
 const HEADER_HEIGHT = 40;
@@ -156,7 +157,7 @@ export function renderSvg(lines: ParsedLine[], options: RenderOptions = {}): str
 
   if (shadow) {
     defsParts.push(
-      `    <filter id="window-shadow" x="-20%" y="-20%" width="140%" height="150%">`,
+      `    <filter id="window-shadow" filterUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}">`,
       `      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.45" />`,
       `    </filter>`
     );
