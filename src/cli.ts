@@ -37,7 +37,7 @@ const program = new Command();
 program
   .name('cli2img')
   .description('Capture terminal command output or text files and render them as SVG or PNG images')
-  .version('1.0.1')
+  .version('1.0.2')
   .argument('[command]', 'Shell command to execute and capture')
   .option('-f, --file <path>', 'Read input directly from a local text or code file')
   .option(
