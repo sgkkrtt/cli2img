@@ -1,11 +1,19 @@
 {
-  "name": "termshot",
+  "name": "cli2img",
   "version": "1.0.1",
   "description": "Fast, lightweight CLI to turn terminal outputs and code snippets into crisp PNG and SVG screenshots",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sgkkrtt/cli2img.git"
+  },
+  "homepage": "https://github.com/sgkkrtt/cli2img#readme",
+  "bugs": {
+    "url": "https://github.com/sgkkrtt/cli2img/issues"
+  },
   "bin": {
-    "termshot": "./dist/cli.js"
+    "cli2img": "./dist/cli.js"
   },
   "files": [
     "dist",

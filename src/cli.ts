@@ -35,7 +35,7 @@ function isPngOutput(outputPath: string): boolean {
 const program = new Command();
 
 program
-  .name('termshot')
+  .name('cli2img')
   .description('Capture terminal command output or text files and render them as SVG or PNG images')
   .version('1.0.1')
   .argument('[command]', 'Shell command to execute and capture')
@@ -48,7 +48,7 @@ program
   .option(
     '-o, --output <path>',
     'Output file path (.svg or .png; bare filenames save into screenshots/)',
-    'termshot.svg'
+    'cli2img.svg'
   )
   .option(
     '-l, --lines <range>',

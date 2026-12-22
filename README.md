@@ -1,4 +1,4 @@
-# termshot
+# cli2img
 
 [![Node.js 18+](https://img.shields.io/badge/node-18%2B-green)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
@@ -6,7 +6,9 @@
 
 Fast, lightweight CLI to turn terminal command outputs and code snippets into crisp PNG and SVG screenshots with zero headless browser overhead.
 
-![termshot command screenshot demo](./assets/demo-command.png)
+> **Note:** Previously named `termshot`. Renamed to **`cli2img`** to avoid naming conflicts with an existing Go tool of the same name.
+
+![cli2img command screenshot demo](./assets/demo-command.png)
 
 ## Features
 
@@ -14,20 +16,20 @@ Fast, lightweight CLI to turn terminal command outputs and code snippets into cr
 - **Instant SVG & HiDPI PNG export** — renders self-contained SVG graphics and converts them to sharp Retina/HiDPI PNGs in milliseconds using [`@resvg/resvg-js`](https://github.com/yisibl/resvg-js) (no Puppeteer or Chromium required).
 - **4 built-in themes** — `tokyonight` (default), `dracula`, `catppuccin`, and `github-dark`, each with a matching outer gradient, macOS window chrome, and subtle drop shadow.
 - **Direct file input (`--file`)** — screenshot any local source code, config, or log file without running a shell command.
-- **Flexible presentation controls** — customize window titles (`--title`), PNG pixel density (`--scale`), or strip outer padding and shadows (`--no-shadow`) for compact embeds.
+- **Flexible presentation controls** — filter lines (`--lines`), customize window titles (`--title`), control PNG pixel density (`--scale`), or strip outer padding and shadows (`--no-shadow`) for compact embeds.
 
 ## Installation & Quick Start
 
 Clone the repository and build locally:
 
 ```bash
-git clone https://github.com/sgkkrtt/termshot.git
-cd termshot
+git clone https://github.com/sgkkrtt/cli2img.git
+cd cli2img
 npm install
 npm run build
 ```
 
-Link the `termshot` command globally on your machine:
+Link the `cli2img` command globally on your machine:
 
 ```bash
 npm link
@@ -37,7 +39,7 @@ Or run it directly without global installation:
 
 ```bash
 # Run via the compiled binary
-node dist/cli.js "echo 'Hello from termshot!'" -o hello.png
+node dist/cli.js "echo 'Hello from cli2img!'" -o hello.png
 
 # Or execute directly via npx from the project directory
 npx . "git status" -t tokyonight -o status.png
@@ -49,16 +51,16 @@ Provide either a shell `<command>` or a local `--file <path>`:
 
 ```bash
 # Screenshot a command output as a high-DPI PNG (saved to screenshots/git-log.png)
-termshot "git log -n 5 --oneline" -t tokyonight -o git-log.png
+cli2img "git log -n 5 --oneline" -t tokyonight -o git-log.png
 
 # Screenshot lines 1 to 20 of a source or configuration file
-termshot --file package.json --lines 1-20 -t dracula -o package.png
+cli2img --file package.json --lines 1-20 -t dracula -o package.png
 
 # Export a compact SVG to a custom folder without outer padding or drop shadow
-termshot "node -v" -t catppuccin --no-shadow -o ./out/node-version.svg
+cli2img "node -v" -t catppuccin --no-shadow -o ./out/node-version.svg
 
 # Customize the window title and PNG scale factor
-termshot "npm test" --title "Unit Tests" --scale 3 -o tests.png
+cli2img "npm test" --title "Unit Tests" --scale 3 -o tests.png
 ```
 
 ### CLI Options
@@ -66,7 +68,7 @@ termshot "npm test" --title "Unit Tests" --scale 3 -o tests.png
 | Flag | Description | Default |
 | --- | --- | --- |
 | `-t, --theme <name>` | Color theme (`tokyonight`, `dracula`, `catppuccin`, `github-dark`) | `tokyonight` |
-| `-o, --output <path>` | Output file path (`.png` renders PNG, `.svg` or other writes SVG). Bare filenames without a directory are saved automatically into `screenshots/` | `screenshots/termshot.svg` |
+| `-o, --output <path>` | Output file path (`.png` renders PNG, `.svg` or other writes SVG). Bare filenames without a directory are saved automatically into `screenshots/` | `screenshots/cli2img.svg` |
 | `-f, --file <path>` | Read input directly from a local text or code file instead of running a command | — |
 | `-l, --lines <range>` | Limit output to a 1-indexed inclusive line range (e.g. `1-30`) or line count (e.g. `25`) before rendering | All lines |
 | `--title <text>` | Custom window title (defaults to the executed command or file basename) | Command / basename |
@@ -77,7 +79,7 @@ termshot "npm test" --title "Unit Tests" --scale 3 -o tests.png
 
 ## Themes
 
-`termshot` ships with four built-in dark themes: `tokyonight` (default), `dracula`, `catppuccin`, and `github-dark`.
+`cli2img` ships with four built-in dark themes: `tokyonight` (default), `dracula`, `catppuccin`, and `github-dark`.
 
 | Dracula (`--file package.json`) | GitHub Dark (`"node -v"`) |
 | :---: | :---: |

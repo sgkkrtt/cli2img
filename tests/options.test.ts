@@ -42,7 +42,7 @@ describe('sliceLines', () => {
 describe('resolveOutputPath', () => {
   it('places bare filenames inside the screenshots/ directory', () => {
     assert.equal(resolveOutputPath('status.png'), join(DEFAULT_OUTPUT_DIR, 'status.png'));
-    assert.equal(resolveOutputPath('termshot.svg'), join(DEFAULT_OUTPUT_DIR, 'termshot.svg'));
+    assert.equal(resolveOutputPath('cli2img.svg'), join(DEFAULT_OUTPUT_DIR, 'cli2img.svg'));
   });
 
   it('preserves explicit paths containing a directory', () => {
